@@ -1,0 +1,62 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: babaai-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+          globalcors:
+            cors-configurations:
+              "[/**]":
+                allowedOrigins: ${CORS_ORIGINS}
+                allowedMethods: GET,POST,PUT,DELETE,OPTIONS,PATCH
+                allowedHeaders: "*"
+                allowCredentials: true
+          routes:
+            - id: core-health
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/health
+            - id: core-jwks
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/.well-known/jwks.json
+            - id: core-config
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/config/**
+            - id: core-auth
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/auth/**
+            - id: core-ingredients
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/ingredients/**
+            - id: core-recipes
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/recipes/**
+            - id: core-notifications
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/notifications/**
+            - id: core-internal
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/internal/**
+            - id: ai-service
+              uri: http://${AI_HOST}:${AI_PORT}
+              predicates:
+                - Path=/api/v1/ai/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

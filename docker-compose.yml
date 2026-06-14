@@ -1,0 +1,20 @@
+# BabaAI API gateway
+#
+#   cp .env.example .env
+#   docker compose up --build
+#
+# Requires core (8081) and ai (8082) reachable — start those stacks first.
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: babaai-gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${GATEWAY_PORT}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
