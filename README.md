@@ -53,3 +53,17 @@ Copy `.env.example` to `.env`. **CORE_HOST, CORE_PORT, AI_HOST, AI_PORT, and COR
 | `CORE_HOST` / `CORE_PORT` | Core service address |
 | `AI_HOST` / `AI_PORT` | AI service address |
 | `CORS_ORIGINS` | Comma-separated browser origins allowed by the gateway |
+
+## Tests
+
+Route smoke tests use WireMock upstream stubs (no real core/ai required).
+
+```bash
+./gradlew test
+```
+
+### CI checks
+
+On every push to `main` and on pull requests, GitHub Actions runs:
+
+- `./gradlew bootJar test` — compile and gateway route smoke tests
