@@ -55,6 +55,15 @@ spring:
               predicates:
                 - Path=/api/v1/ai/**
 
+babaai:
+  gateway:
+    auth:
+      # Core JWKS for verifying access-token + service-token signatures at the edge.
+      jwks-uri: http://${CORE_HOST}:${CORE_PORT}/.well-known/jwks.json
+      # Denylist entry TTL — set to the core access-token lifetime.
+      access-token-ttl: ${ACCESS_TOKEN_TTL:15m}
+      denylist-max-size: ${REVOCATION_DENYLIST_MAX_SIZE:100000}
+
 management:
   endpoints:
     web:
