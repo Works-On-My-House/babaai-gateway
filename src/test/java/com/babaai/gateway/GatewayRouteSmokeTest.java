@@ -65,6 +65,14 @@ class GatewayRouteSmokeTest {
                                         .withHeader("Content-Type", "application/json")
                                         .withBody("{\"allergens\":[]}")));
 
+        coreServer.stubFor(
+                get(urlEqualTo("/api/v1/recipe-imports/mine"))
+                        .willReturn(
+                                aResponse()
+                                        .withStatus(200)
+                                        .withHeader("Content-Type", "application/json")
+                                        .withBody("{\"items\":[],\"total\":0}")));
+
         aiServer.stubFor(
                 get(urlEqualTo("/api/v1/ai/health"))
                         .willReturn(
@@ -145,6 +153,19 @@ class GatewayRouteSmokeTest {
                 .expectBody()
                 .jsonPath("$.allergens")
                 .isArray();
+    }
+
+    @Test
+    void routesRecipeImportsThroughGateway() {
+        webTestClient
+                .get()
+                .uri("/api/v1/recipe-imports/mine")
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.total")
+                .isEqualTo(0);
     }
 
     @Test
