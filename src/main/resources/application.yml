@@ -42,6 +42,10 @@ spring:
               uri: http://${CORE_HOST}:${CORE_PORT}
               predicates:
                 - Path=/api/v1/recipes/**
+            - id: core-preferences
+              uri: http://${CORE_HOST}:${CORE_PORT}
+              predicates:
+                - Path=/api/v1/preferences/**
             - id: core-notifications
               uri: http://${CORE_HOST}:${CORE_PORT}
               predicates:

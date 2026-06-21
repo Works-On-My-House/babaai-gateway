@@ -57,6 +57,14 @@ class GatewayRouteSmokeTest {
                                         .withHeader("Content-Type", "application/json")
                                         .withBody("{\"keys\":[]}")));
 
+        coreServer.stubFor(
+                get(urlEqualTo("/api/v1/preferences"))
+                        .willReturn(
+                                aResponse()
+                                        .withStatus(200)
+                                        .withHeader("Content-Type", "application/json")
+                                        .withBody("{\"allergens\":[]}")));
+
         aiServer.stubFor(
                 get(urlEqualTo("/api/v1/ai/health"))
                         .willReturn(
@@ -124,6 +132,19 @@ class GatewayRouteSmokeTest {
                 .expectBody()
                 .jsonPath("$.service")
                 .isEqualTo("babaai-ai");
+    }
+
+    @Test
+    void routesPreferencesThroughGateway() {
+        webTestClient
+                .get()
+                .uri("/api/v1/preferences")
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.allergens")
+                .isArray();
     }
 
     @Test
